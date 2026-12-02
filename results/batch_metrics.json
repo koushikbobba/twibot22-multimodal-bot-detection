@@ -1,0 +1,94 @@
+{
+  "threshold": 0.35,
+  "scope": "Stage 1 only. NLI runs on DECODE dialogues, which TwiBot-22 accounts do not have.",
+  "live_components": "tweet attention networks, fusion",
+  "batch_components": "RGCN graph scores, LightGBM half of the tweet module",
+  "splits": {
+    "all": {
+      "n": 100000,
+      "tp": 17561,
+      "fp": 12988,
+      "tn": 57568,
+      "fn": 11883,
+      "accuracy": 0.75129,
+      "balanced_accuracy": 0.7061697965627551,
+      "macro_f1": 0.7038969247343809,
+      "bot_precision": 0.5748469671675014,
+      "bot_recall": 0.5964203233256351,
+      "human_precision": 0.8289009517501548,
+      "human_recall": 0.8159192697998753,
+      "auc": 0.7778415757033279
+    },
+    "with tweets": {
+      "n": 22450,
+      "tp": 2139,
+      "fp": 2103,
+      "tn": 15459,
+      "fn": 2749,
+      "accuracy": 0.7838752783964366,
+      "balanced_accuracy": 0.658927554955639,
+      "macro_f1": 0.666460387512895,
+      "bot_precision": 0.5042432814710043,
+      "bot_recall": 0.43760229132569556,
+      "human_precision": 0.8490224077328646,
+      "human_recall": 0.8802528185855825,
+      "auc": 0.7492848169338239
+    },
+    "graph-only": {
+      "n": 77550,
+      "tp": 15422,
+      "fp": 10885,
+      "tn": 42109,
+      "fn": 9134,
+      "accuracy": 0.7418568665377177,
+      "balanced_accuracy": 0.7113166351748641,
+      "macro_f1": 0.7071802901666462,
+      "bot_precision": 0.5862318014216749,
+      "bot_recall": 0.628033881739697,
+      "human_precision": 0.8217512635872216,
+      "human_recall": 0.7945993886100313,
+      "auc": 0.7802829495374861
+    }
+  },
+  "training_time": {
+    "all": {
+      "n": 100000.0,
+      "auc": 0.7778417600638857,
+      "macro_f1": 0.703896924734381,
+      "accuracy": 0.75129,
+      "balanced_accuracy": 0.7061697965627551,
+      "bot_precision": 0.5748469671675014,
+      "bot_recall": 0.5964203233256351,
+      "bot_f1": 0.5854349674128648,
+      "human_precision": 0.8289009517501548,
+      "human_recall": 0.8159192697998753,
+      "mcc": 0.4080211423587973
+    },
+    "with tweets": {
+      "n": 22450.0,
+      "auc": 0.7492853760937868,
+      "macro_f1": 0.6664603875128949,
+      "accuracy": 0.7838752783964366,
+      "balanced_accuracy": 0.658927554955639,
+      "bot_precision": 0.5042432814710043,
+      "bot_recall": 0.43760229132569556,
+      "bot_f1": 0.468565169769989,
+      "human_precision": 0.8490224077328646,
+      "human_recall": 0.8802528185855825,
+      "mcc": 0.3350929788428566
+    },
+    "graph-only": {
+      "n": 77550.0,
+      "auc": 0.7802829495374861,
+      "macro_f1": 0.7071802901666462,
+      "accuracy": 0.7418568665377177,
+      "balanced_accuracy": 0.7113166351748641,
+      "bot_precision": 0.5862318014216749,
+      "bot_recall": 0.628033881739697,
+      "bot_f1": 0.6064133063326976,
+      "human_precision": 0.8217512635872216,
+      "human_recall": 0.7945993886100313,
+      "mcc": 0.4152435634805382
+    }
+  }
+}

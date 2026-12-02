@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Pinned by the bundle manifest: the pickled fusion model depends on these.
+lightgbm==4.6.0
+scikit-learn==1.6.1
+numpy==2.1.3
+
+# The NLI checkpoint was saved with this transformers version.
+transformers==5.13.1
+torch==2.15.0
+
+confluent-kafka==2.16.1
+joblib==1.6.0
+pandas==3.1.0
+pgvector==0.5.1
+psycopg2-binary==2.9.13
+pyarrow==26.0.0
+python-dotenv==1.2.4
+sqlalchemy==2.1.6
+streamlit==1.66.1

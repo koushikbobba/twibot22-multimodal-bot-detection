@@ -1,0 +1,74 @@
+{
+  "version": "v13",
+  "final_model": "LightGBM + attention-MIL ensemble",
+  "ensemble_weight_lgb": 0.5,
+  "threshold": 0.45,
+  "test_accounts": 22450,
+  "test_bot_rate": 0.217728285077951,
+  "final_test": {
+    "auc": 0.6683651500011836,
+    "macro_f1": 0.6018169874193875,
+    "accuracy": 0.6963028953229399,
+    "balanced_accuracy": 0.6183829708951648,
+    "bot_precision": 0.35436160579535164,
+    "bot_recall": 0.48036006546644844,
+    "bot_f1": 0.40785131144693415,
+    "human_precision": 0.83948432760364,
+    "human_recall": 0.7564058763238811,
+    "mcc": 0.21423378581222374
+  },
+  "oof_auc": 0.7152736797274032,
+  "official_split_check": {
+    "official-split LightGBM: valid AUC": 0.6361081060894879,
+    "official-split LightGBM: test AUC": 0.656805595318042,
+    "pooled-CV LightGBM: test AUC": 0.6675216630218757
+  },
+  "head_to_head": [
+    {
+      "version": "v11c",
+      "shared_test_accounts": 618,
+      "old_auc": 0.5603156648966809,
+      "v13_auc_same_accounts": 0.6326494276348175
+    },
+    {
+      "version": "v12",
+      "shared_test_accounts": 618,
+      "old_auc": 0.5551523339722039,
+      "v13_auc_same_accounts": 0.6326494276348175
+    }
+  ],
+  "previous": {
+    "v11c_test_auc": 0.5603,
+    "v12_test_auc": 0.5552,
+    "v11c_train_accounts": 2392
+  },
+  "lgb_params": {
+    "objective": "binary",
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "min_child_samples": 50,
+    "feature_fraction": 0.7,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "n_estimators": 4000,
+    "verbose": -1
+  },
+  "nn_cfg": {
+    "hidden": 128,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch": 256,
+    "max_epochs": 40,
+    "patience": 6,
+    "tweet_dropout": 0.2,
+    "tau": 1.0
+  },
+  "nn_seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_folds": 5
+}

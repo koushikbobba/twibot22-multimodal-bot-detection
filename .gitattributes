@@ -1,0 +1,6 @@
+# Normalise line endings in source files
+* text=auto
+
+# Keep model and result files byte-identical on every machine
+models/** -text
+results/** -text

@@ -1,0 +1,2 @@
+model,base_model,num_labels,label_map,contradiction_label,threshold,test_macro_f1,test_contradiction_f1,human_bot_macro_f1,human_bot_contradiction_f1,human_bot_auc,dev_test_gap,test_humanbot_gap,seed
+DECODE contradiction detector (RoBERTa),cross-encoder/nli-roberta-base,2,"{'0': 'not_contradiction', '1': 'contradiction'}",1,0.9400000000000002,0.8790627236055172,0.797444089456869,0.6433782023447676,0.5612244897959183,0.790003700556454,-0.008579533258988525,0.23568452126074957,42

@@ -1,0 +1,42 @@
+# Secrets: never commit real credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Datasets and per-account outputs (account ids, labels, tweets, dialogue): never commit
+data/
+*.parquet
+*.npz
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated when the pipeline or tests run
+runtime/
+test-artifacts/
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,203 @@
+path_in_drive,size_mb,status,source
+bot_detection_preprocessed/GNN/rgcn_v3_results/ablation_results.csv,0.005,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/comparison_with_benchmark.csv,0.001,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/rgcn_v3_training_curves.png,0.1,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/ablations.png,0.042,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/rgcn_v3_model.pt,0.74,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/rgcn_predictions.npz,14.493,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/rgcn_v3_config.json,0.001,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/all_seed_results.json,0.006,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/rgcn_per_class.json,0.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed0_proba.npy,4.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed0_model.pt,0.74,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed0.json,0.051,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed1_proba.npy,4.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed1_model.pt,0.74,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed1.json,0.054,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed2_proba.npy,4.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed2_model.pt,0.74,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed2.json,0.054,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed3_proba.npy,4.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed3_model.pt,0.74,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed3.json,0.049,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed4_proba.npy,4.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed4_model.pt,0.74,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_v3_results/seed_runs/seed4.json,0.054,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_overall_metrics/overall_model_metrics.json,0.002,copied,key
+bot_detection_preprocessed/GNN/rgcn_v3_overall_metrics/overall_model_metrics.csv,0.001,copied,key
+bot_detection_preprocessed/GNN/rgcn_results_5rel/relation_ablation.csv,0.0,copied,key
+bot_detection_preprocessed/GNN/rgcn_results_5rel/rgcn_training_curves.png,0.078,copied,key
+bot_detection_preprocessed/GNN/rgcn_results_5rel/rgcn_model.pt,0.027,skipped: type not needed,key
+bot_detection_preprocessed/GNN/rgcn_results_5rel/rgcn_predictions.npz,4.021,copied,key
+bot_detection_preprocessed/GNN/rgcn_results_5rel/rgcn_account_scores.csv,11.33,copied,key
+bot_detection_preprocessed/GNN/rgcn_results_5rel/rgcn_config.json,0.001,copied,key
+bot_detection_preprocessed/GNN/rgcn_overall_metrics_5rel/overall_model_metrics.json,0.001,copied,key
+bot_detection_preprocessed/GNN/rgcn_overall_metrics_5rel/overall_model_metrics.csv,0.001,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/fusion_v2_results.png,0.142,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/stacker_importance.png,0.039,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/fusion_predictions.npz,6.391,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/fusion_model.joblib,0.729,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/fusion_cv_validation.csv,0.001,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/fusion_test_results.csv,0.004,copied,key
+bot_detection_preprocessed/Fusion_v2_RGCNv3_Tweetv13/fusion_config.json,0.002,copied,key
+bot_detection_preprocessed/AI_Text_Detection(v13)/bot_detection_results_twibot22_v13/v13_confusion.png,0.02,copied,key
+bot_detection_preprocessed/AI_Text_Detection(v13)/bot_detection_results_twibot22_v13/v13_roc_curves_importance.png,0.143,copied,key
+bot_detection_preprocessed/AI_Text_Detection(v13)/bot_detection_results_twibot22_v13/v13_results_table.csv,0.002,copied,key
+bot_detection_preprocessed/AI_Text_Detection(v13)/bot_detection_results_twibot22_v13/v13_summary.json,0.002,copied,key
+bot_detection_preprocessed/AI_Text_Detection(v13)/bot_detection_results_twibot22_v13/v13_predictions.npz,2.724,copied,key
+bot_detection_results_twibot22_v13,0.0,folder not found,key
+bot_detection_preprocessed/decode_v1_overall_metrics/overall_model_metrics.json,0.001,copied,key
+bot_detection_preprocessed/decode_v1_overall_metrics/overall_model_metrics.csv,0.0,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/predictions/bi_encoder_probs.npz,0.1,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/predictions/cross_encoder_probs.npz,0.075,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/predictions/hybrid_probs.npz,0.084,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/results/history_bi_encoder.csv,0.001,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/results/ablation_config.json,0.001,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/results/history_hybrid.csv,0.001,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/results/ablation_results_full.csv,0.002,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/results/ablation_results.csv,0.001,copied,key
+bot_detection_preprocessed/decode_v1_encoder_ablation/results/ablation_summary.png,0.064,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/overlap_dev.csv,0.839,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/overlap_test.csv,0.891,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/overlap_human_bot.csv,0.061,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/A1_overlap_by_class.csv,0.002,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/A2_overlap_vs_models.csv,0.001,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/A3_robustness_by_overlap.csv,0.001,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/A_overlap_figures.png,0.104,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/B_account_repetition.csv,1.337,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/B_bots_vs_humans.csv,0.0,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/B_repetition_boxplots.png,0.067,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/summary.md,0.001,copied,key
+bot_detection_preprocessed/text_overlap_rouge_bleu/summary.json,0.008,copied,key
+bot_detection_preprocessed/roberta_train.npz,41.743,skipped: type not needed,scan
+bot_detection_preprocessed/roberta_val.npz,5.216,skipped: type not needed,scan
+bot_detection_preprocessed/roberta_test.npz,5.239,skipped: type not needed,scan
+bot_detection_preprocessed/perplexity_scores.npz,0.33,skipped: type not needed,scan
+bot_detection_preprocessed/train_clean.csv,131.751,skipped: too large (132 MB),scan
+bot_detection_preprocessed/val_clean.csv,16.4,copied,scan
+bot_detection_preprocessed/test_clean.csv,16.595,copied,scan
+bot_detection_preprocessed/nli_scores.npz,5.668,skipped: type not needed,scan
+bot_detection_preprocessed/nli_config.json,0.001,copied,scan
+bot_detection_preprocessed/nli_test_predictions.csv,74.78,skipped: too large (75 MB),scan
+bot_detection_preprocessed/nli_training_curves.png,0.108,copied,scan
+bot_detection_preprocessed/nli_confusion_matrices.png,0.08,copied,scan
+bot_detection_preprocessed/nli_score_distributions.png,0.089,copied,scan
+bot_detection_preprocessed/nli_combined/nli_combined_train.npz,203.054,skipped: type not needed,scan
+bot_detection_preprocessed/nli_combined/nli_combined_val.npz,25.364,skipped: type not needed,scan
+bot_detection_preprocessed/nli_combined/nli_combined_test.npz,25.398,skipped: type not needed,scan
+bot_detection_preprocessed/nli_combined/nli_train_meta.csv,566.985,skipped: too large (567 MB),scan
+bot_detection_preprocessed/nli_combined/nli_val_meta.csv,70.748,skipped: too large (71 MB),scan
+bot_detection_preprocessed/nli_combined/nli_test_meta.csv,71.09,skipped: too large (71 MB),scan
+bot_detection_preprocessed/GNN/readme (2).md,0.002,copied,scan
+bot_detection_preprocessed/GNN/label.csv,21.628,copied,scan
+bot_detection_preprocessed/GNN/list.json,4.903,copied,scan
+bot_detection_preprocessed/GNN/hashtag.json,267.166,skipped: too large (267 MB),scan
+bot_detection_preprocessed/GNN/user.json,782.572,skipped: too large (783 MB),scan
+bot_detection_preprocessed/GNN/edge.csv,6642.969,skipped: too large (6643 MB),scan
+bot_detection_preprocessed/GNN/split.csv,20.408,copied,scan
+bot_detection_preprocessed/GNN/processed/edges_filtered.csv,143.564,"skipped: weights/embeddings, not needed",scan
+bot_detection_preprocessed/GNN/processed/pagerank.csv,36.978,skipped: too large (37 MB),scan
+bot_detection_preprocessed/GNN/processed/degree_centrality.csv,48.468,skipped: too large (48 MB),scan
+bot_detection_preprocessed/GNN/processed/clustering_coefficient.csv,21.177,copied,scan
+bot_detection_preprocessed/GNN/processed/betweenness_centrality.csv,19.089,copied,scan
+bot_detection_preprocessed/GNN/processed/user_profile_features.csv,47.447,skipped: too large (47 MB),scan
+bot_detection_preprocessed/GNN/processed/node_features_final.csv,127.148,skipped: too large (127 MB),scan
+bot_detection_preprocessed/GNN/processed/feature_distributions.png,0.088,copied,scan
+bot_detection_preprocessed/GNN/processed/X_features.npy,64.0,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/processed/y_labels.npy,8.0,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/processed/split_masks.npz,3.001,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/processed/feature_columns.txt,0.0,copied,scan
+bot_detection_preprocessed/GNN/processed/graph_edges.npz,22.095,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/processed/relation_map.json,0.0,copied,scan
+bot_detection_preprocessed/GNN/rgcn_results/rgcn_training_curves.png,0.073,copied,scan
+bot_detection_preprocessed/GNN/rgcn_results/rgcn_model.pt,0.027,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/rgcn_results/rgcn_predictions.npz,4.108,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/rgcn_results/rgcn_config.json,0.0,copied,scan
+bot_detection_preprocessed/GNN/rgcn_overall_metrics/overall_model_metrics.json,0.001,copied,scan
+bot_detection_preprocessed/GNN/rgcn_overall_metrics/overall_model_metrics.csv,0.0,copied,scan
+bot_detection_preprocessed/GNN/new_prep/X_features.npy,17.913,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/new_prep/y_labels.npy,2.239,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/new_prep/split_masks.npz,0.072,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/new_prep/graph_edges.npz,7.634,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/new_prep/node_manifest.csv,8.141,copied,scan
+bot_detection_preprocessed/GNN/new_prep/relation_map.json,0.0,copied,scan
+bot_detection_preprocessed/GNN/new_prep/preprocessing_meta.json,0.0,copied,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/desc_emb.npy,768.0,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/X_features.npy,160.0,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/y_labels.npy,8.0,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/split_masks.npz,0.66,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/graph_edges.npz,10.675,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/graph_edges_follow_only.npz,9.308,skipped: type not needed,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/relation_map.json,0.0,copied,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/feature_names.json,0.002,copied,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/scaler_stats.json,0.002,copied,scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/node_manifest.csv,33.697,skipped: too large (34 MB),scan
+bot_detection_preprocessed/GNN/prep_v3_fullgraph/preprocessing_meta.json,0.002,copied,scan
+bot_detection_preprocessed/LLM_Detection/tweet_0.json,11884.335,skipped: too large (11884 MB),scan
+bot_detection_preprocessed/nli_v2/nli_v2_test.npz,0.97,skipped: type not needed,scan
+bot_detection_preprocessed/nli_v2/nli_v2_preprocess_config.json,0.0,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_val.npz,0.769,skipped: type not needed,scan
+bot_detection_preprocessed/nli_v2/nli_v2_val_meta.csv,2.013,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_train.npz,5.97,skipped: type not needed,scan
+bot_detection_preprocessed/nli_v2/nli_v2_test_meta.csv,2.542,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_train_meta.csv,15.623,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_config.json,0.001,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_training_history.csv,0.002,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_score_distributions.png,0.084,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_confusion_matrices.png,0.058,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_training_curves.png,0.114,copied,scan
+bot_detection_preprocessed/nli_v2/nli_v2_scores.npz,0.91,skipped: type not needed,scan
+bot_detection_preprocessed/nli_v2/nli_v2_test_predictions.csv,2.706,copied,scan
+bot_detection_preprocessed/nli_v2_overall_metrics/overall_model_metrics.json,0.001,copied,scan
+bot_detection_preprocessed/nli_v2_overall_metrics/overall_model_metrics.csv,0.001,copied,scan
+bot_detection_preprocessed/decode_v1/decode_train.npz,5.722,skipped: type not needed,scan
+bot_detection_preprocessed/decode_v1/decode_dev.npz,0.854,skipped: type not needed,scan
+bot_detection_preprocessed/decode_v1/decode_test.npz,0.911,skipped: type not needed,scan
+bot_detection_preprocessed/decode_v1/decode_train_meta.csv,17.336,copied,scan
+bot_detection_preprocessed/decode_v1/decode_dev_meta.csv,2.564,copied,scan
+bot_detection_preprocessed/decode_v1/decode_test_meta.csv,2.74,copied,scan
+bot_detection_preprocessed/decode_v1/decode_config.json,0.0,copied,scan
+bot_detection_preprocessed/decode_v1/decode_test_diagnostics.png,0.061,copied,scan
+bot_detection_preprocessed/decode_v1/decode_human_bot.npz,0.131,skipped: type not needed,scan
+bot_detection_preprocessed/decode_v1/decode_human_bot_meta.csv,0.395,copied,scan
+bot_detection_preprocessed/decode_v1/decode_predictions.npz,0.04,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection/LLM_Detection_v11c_GuardedEnsemble.ipynb,0.649,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection/config.json,0.001,copied,scan
+bot_detection_preprocessed/AI_Text_Detection/model.safetensors,497.481,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection/tokenizer_config.json,0.0,"skipped: weights/embeddings, not needed",scan
+bot_detection_preprocessed/AI_Text_Detection/tokenizer.json,3.559,"skipped: weights/embeddings, not needed",scan
+bot_detection_preprocessed/AI_Text_Detection/training_args.bin,0.005,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection/v11_ensemble_config.json,0.003,copied,scan
+bot_detection_preprocessed/fusion/fusable_accounts.csv,7.28,copied,scan
+bot_detection_preprocessed/fusion/all_accounts_with_tweetflag.csv,29.329,skipped: too large (29 MB),scan
+bot_detection_preprocessed/fusion/aitext_account_scores.csv,1.438,copied,scan
+bot_detection_preprocessed/fusion/fusion_account_scores.csv,74.046,skipped: too large (74 MB),scan
+bot_detection_preprocessed/fusion/fusion_comparison_all.csv,0.0,copied,scan
+bot_detection_preprocessed/fusion/fusion_comparison_bothsignals.csv,0.0,copied,scan
+bot_detection_preprocessed/fusion/fusion_config.json,0.001,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/lgb_fold3.txt,1.314,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed1_fold3.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/lgb_fold4.txt,1.012,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/lgb_fold1.txt,0.767,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/lgb_fold2.txt,1.297,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/lgb_fold0.txt,1.027,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed1_fold1.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed0_fold0.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed2_fold3.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed2_fold4.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed2_fold2.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed1_fold4.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed0_fold4.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed0_fold2.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed2_fold0.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed0_fold1.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed1_fold0.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed0_fold3.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed2_fold1.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/tweet_module_v13_models/mil_seed1_fold2.pt,0.48,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/twibot22_llm_preprocessed_v13/feature_names.json,0.003,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/twibot22_llm_preprocessed_v13/preprocessing_meta.json,0.002,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/twibot22_llm_preprocessed_v13/scaler_stats.json,0.008,copied,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/twibot22_llm_preprocessed_v13/uid.npy,7.203,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/twibot22_llm_preprocessed_v13/X_behaviour.npy,43.217,skipped: type not needed,scan
+bot_detection_preprocessed/AI_Text_Detection(v13)/twibot22_llm_preprocessed_v13/sampled_tweets.parquet,156.239,skipped: type not needed,scan

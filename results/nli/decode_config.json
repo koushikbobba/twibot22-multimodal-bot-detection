@@ -1,0 +1,16 @@
+{
+  "source": "DECODE (Nie et al., 2021)",
+  "download_url": "http://parl.ai/downloads/decode/decode_v0.1.zip",
+  "method": "structured utterance-based (same-speaker pairing)",
+  "num_labels": 2,
+  "label_map": {
+    "0": "not_contradiction",
+    "1": "contradiction"
+  },
+  "max_len": 192,
+  "model_name": "cross-encoder/nli-roberta-base",
+  "n_train": 94777,
+  "n_dev": 13549,
+  "n_test": 14441,
+  "n_human_bot": 2413
+}

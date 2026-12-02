@@ -1,0 +1,22 @@
+{
+  "G1 bundle": {
+    "passed": true,
+    "detail": "bot rate 29.44%, all shapes and columns as expected"
+  },
+  "G2 tweet nets": {
+    "passed": true,
+    "detail": "mean abs diff 0.000000 (limit 0.01), max 0.000069"
+  },
+  "G3 fusion": {
+    "passed": true,
+    "detail": "mean abs diff 0.000000 (limit 0.01), max 0.003298, AUC 0.7778 (expected 0.778), RGCN alone 0.7721 (expected 0.772)"
+  },
+  "G4 fusion metrics": {
+    "passed": true,
+    "detail": "threshold 0.35: macro-F1 0.7039 (expected 0.704), accuracy 0.7513 (expected 0.751)"
+  },
+  "G5 NLI": {
+    "passed": true,
+    "detail": "threshold 0.94: pair-level macro-F1 0.8799 (expected 0.88)"
+  }
+}

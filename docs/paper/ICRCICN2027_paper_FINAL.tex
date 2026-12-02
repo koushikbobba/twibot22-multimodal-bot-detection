@@ -1,0 +1,307 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+% ==========================================================================
+
+\title{Real-Time Multimodal Social Bot Detection Combining Graph, Behavior and Dialogue-Consistency Signals}
+
+\author{
+\IEEEauthorblockN{Bommisetty Teja Deep Sai Krishna}
+\IEEEauthorblockA{\textit{Computer Science and Engineering} \\
+\textit{PES University}\\
+Bengaluru, India \\
+tejadeep.bommisetty@gmail.com}
+\and
+\IEEEauthorblockN{Suhith Reddy C}
+\IEEEauthorblockA{\textit{Computer Science and Engineering} \\
+\textit{PES University}\\
+Bengaluru, India \\
+suhithreddyc@gmail.com}
+\and
+\IEEEauthorblockN{Bobba Koushik}
+\IEEEauthorblockA{\textit{Computer Science and Engineering} \\
+\textit{PES University}\\
+Bengaluru, India \\
+bobbakoushik2005@gmail.com}
+\and
+\IEEEauthorblockN{N Veera Mahendra Reddy}
+\IEEEauthorblockA{\textit{Computer Science and Engineering} \\
+\textit{PES University}\\
+Bengaluru, India \\
+veeramahendra765@gmail.com}
+\and
+\IEEEauthorblockN{Prema Ramasamy}
+\IEEEauthorblockA{\textit{Computer Science and Engineering} \\
+\textit{PES University}\\
+Bengaluru, India \\
+prema.r@pes.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+There is no single way to identify social bots by nature. They can be located in apparently regular follower graphs, post tweets at realistic times, and have conversations that flow smoothly, but rarely all at once. This paper presents a detection framework which gathers these three forms of evidence separately and then aggregates them. Relational graph convolutional networks perform the inference on the entire graph of one million accounts from the TwiBot-22, class imbalance is handled using undersampling and logit adjustment in the loss function on a per-epoch basis, as opposed to undersampling the graph itself. Tweet module uses a gated attention multiple instance network running on top of frozen sentence embeddings of tweets in combination with gradient boosted trees which take into account 120 features related to posting behavior. Contradictions between statements in a dialogue are evaluated using a fine-tuned RoBERTa cross-encoder on the DECODE dialogue data set. Monotone, context-dependent LightGBM stacker combines the graph and tweet evidence, treating a missing tweet history as a missing value, not as evidence. Fused system achieves ROC-AUC of 0.778 and bot-class F1 score of 0.585 on the official TwiBot-22 test split, outperforming all of the graph-based baselines tested on TwiBot-22, and paired bootstrap confirms that it outperforms the graph module only. The contradiction model makes correct decisions in 91.1 percent of cases on DECODE test dialogues. Detectors work inside a Kafka stream processing pipeline with the backing of PostgreSQL database, taking 9 milliseconds of model time per account with tweets.
+\end{abstract}
+
+\begin{IEEEkeywords}
+social bot detection, graph neural networks, multimodal fusion, natural language inference, class imbalance, stream processing
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+AI accounts are linked to spread mislead information and attempts to shape online discussion~\cite{ferrara2016rise} through organized behavior, and detection has become a difficult task, with bots mimicking the profiles of actual users~\cite{cresci2017paradigm}. Large language models (LLMs) have made the production of fluent text relatively cheap: In a botnet using LLMs, classifiers could not tell apart bots from humans, although coordination patterns were used to reveal them~\cite{yang2024anatomy}, and LLM-driven profile updating for bots greatly degrades the effectiveness of detectors~\cite{feng2024botsay}.
+
+The detector that considers just one attribute of an account suffers from the limited information to this attribute.The graph-based approaches like BotRGCN~\cite{feng2021botrgcn} and RGT~\cite{feng2022rgt} were compared against TwiBot-22 dataset ~\cite{feng2022twibot22}and did not manage to reach an F1 score of 0.60 for classifying bots. Multimodal methods are based on the input of metadata, text information, and graph, and they consist of methods like BotMoE~\cite{liu2023botmoe} and BIC~\cite{lei2023bic}. A third kind of evidence has not been much explored in the context of bot detection: the contradictory behavior of an account while interacting, a well-known weakness of chatbots without good memory management~\cite{nie2021decode}.
+
+There are various issues faced in signal fusion, among which are the lack of availability of tweets, variable bot fractions in the partitions of TwiBot-22, and the need for an efficient moderator that should be able to work in real-time and be consistent in its performance to that of the evaluation model. Contributions made by our group include the following: (i) graph module containing around one-million node graph along with the correction of loss imbalance (ii) tweet module with gated attention for tweets that have posting features; (iii) dialogue consistency module was used independently as a trigger only works when conversation takes place; (iv) monotonic context-aware stacker that takes into account missing modality and validates bootstrap gain of the technique; and (v) streamer with gates that validate the equivalency of live vs. offline scoring.
+
+\section{Related Work}
+
+\textit{Feature, text and graph detectors.} The best performance on the TwiBot-22 benchmark dataset in terms of F1 for detecting bots using features and text is by Kantepe and Ganiz's~\cite{kantepe2017preprocessing} method with 58.7\%, while the text-only RoBERTa fine-tuned for the task scores 20.5\%~\cite{feng2022twibot22}. The methods of BotRGCN~\cite{feng2021botrgcn} use relational graph convolutions~\cite{schlichtkrull2018rgcn} on follower and following relations, while RGT~\cite{feng2022rgt} uses relation-aware graph transformers. GCN~\cite{kipf2017gcn}, GAT~\cite{velickovic2018gat}, and SimpleHGN~\cite{lv2021simplehgn} are general baselines, while more recent approaches such as BotSCL~\cite{wu2024botscl} is specifically designed to model bot-to-human interactions.
+
+\textit{Multimodal detection and contradiction.} BotMoE~\cite{liu2023botmoe} processes metadata, text, and graph structures through community-aware mixtures of experts, while BIC~\cite{lei2023bic} allows the text and graph components to interact; we, however, train our modality components separately and concatenate them only at a later stage when both can be used or omitted independently. Natural language inference (NLI) is the problem of determining entailment or contradiction between two sentences. DECODE~\cite{nie2021decode} contains manually written human-to-human dialogues which a speaker contradicts his/her previous statements. According to the authors of this dataset, an utterance-level model generalizes better to human-bot dialogues than a dialogue-level one.
+
+\section{Data and Evaluation Protocol}
+\label{sec:data}
+
+\textit{TwiBot-22.} TwiBot-22~\cite{feng2022twibot22} is a collection of 1,000,000 Twitter users with labels, tweets, lists and hashtags, which are connected via 14 relation types and 170,185,937 edges. Labels are produced using both expert annotations and weak supervision, reaching 90.5\% accuracy compared to expert-labeled users, as a result, the dataset may contain some label noise. We acquired the dataset directly from the authors upon request where  the official split of 700,000, 200,000, and 100,000 accounts, which contain 7.8\%, 28.0\%, and 29.4\% bots, respectively. The baseline model that always-answer-'human' had reached an accuracy of 70.6\% on test set, so we report ROC-AUC, bot-class F1, macro-F1 and Matthews correlation coefficient (MCC). TwiBot-22 provides tweets in nine files; because of our storage and computational restrictions, we use only the first one, where 22,450 out of 100,000 test accounts (22.45\%) have at least three tweets.
+
+\textit{DECODE.} The dialogue module employs DECODE~\cite{nie2021decode}: 27,184 training, 4,026 development and 4,216 test dialogues, plus 764 dialogues whose last utterance is produced by an actual chatbot (Human-Bot). In DECODE, each contradictory dialogue specifies the previous turns that contradict its last turn. Preparing the data in a similar way as in Section~\ref{sec:nli} which yields 94,777, 13,549, and 14,441 premise--hypothesis pairs, of which 15.5--16.1\% are contradictions.
+
+\textit{Protocol.}All hyper-parameters (checkpoints, thresholds, ensemble weights, and fusion methods)were tuned using validation sets or cross-validation folds and the test set was evaluated only once. Normalization was done based only on training data and all features with one-feature validation AUC higher than 0.95 were marked as potential leakage.
+
+\section{Method}
+
+Fig.~\ref{fig:arch} overview of architecture. There are three modules that calculate their scores independently; the stacker unifies the graph and tweets scores (Stage~1) while the dialog score is calculated independently (Stage~2) if the conversation exists.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_architecture.pdf}
+\caption{System overview. The graph and tweet modules feed a monotone stacker (Stage~1); the dialogue module raises a separate flag when a conversation contains a confident self-contradiction (Stage~2). The lower band shows the streaming path used at serving time.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Graph Module}
+\label{sec:graph}
+
+\textit{Graph and features.} Nodes are the 1,000,000 labeled users. We retain three relations: \textit{following}, \textit{followers} and \textit{co-list} relation with a degree cap that connects users who are on the same Twitter List. The latter is created from lists containing 2 to 20 people and where each user gets up to 10 co-list neighbors with the most co-list relations. The users have 40 characteristics in table form, including 12 characteristics that include their profiles, 6 rates, which include followers per day, 6 follow-graph metrics, which include PageRank, in/out degree centrality, follow ratio, clustering, sampled betweenness, and in/out degree of each relationship. The numbers are normalized by $\mathrm{sign}(x)\log(1+|x|)$, then scaled using training statistics to be in the range $[-5, +5]$. The profile description is represented via a frozen multilingual MiniLM sentence encoder~\cite{reimers2020multilingual} in 384 dimensions, with a zero vector for empty descriptions.
+
+\textit{Model.} The features from tabular and description encoders go through their own linear encoders ($40\!\to\!64$, $384\!\to\!64$), get concatenated and mixed in a $128\!\to\!128$ layer, and then go through two relational graph convolution layers~\cite{schlichtkrull2018rgcn} of size 128:
+\begin{equation}
+\mathbf{h}_i^{(l+1)} = \phi\Big(\mathbf{W}_0^{(l)}\mathbf{h}_i^{(l)} + \sum_{r\in\mathcal{R}} \frac{1}{|\mathcal{N}_i^r|}\sum_{j\in\mathcal{N}_i^r}\mathbf{W}_r^{(l)}\mathbf{h}_j^{(l)}\Big),
+\label{eq:rgcn}
+\end{equation}
+where $\mathcal{N}_i^r$ is the set of users neighboring $i$ by relation $r$ and $\phi$ is a LeakyReLU activation.The output head $(128 \rightarrow 64 \rightarrow 2)$ produces the class logits with a dropout of 0.3 in the hidden layers.The number of parameters in the model is 183,490, and the model uses full batching, where messages are passed in parallel for all nodes.
+
+\textit{Imbalance.} The dataset contains 54,586 bots and 645,414 humans. Rather than pruning the humans, during each training epoch, the model uses all the train bots and 3 random humans for each of them, hence obtaining full coverage for humans but only 25\% bots in the training sample for each batch. The problem is solved through logit adjustment of the cross-entropy loss~\cite{menon2021logit},
+\begin{equation}
+\mathcal{L}(\mathbf{z},y) = -\log \frac{\exp(z_y + \tau\log\pi_y)}{\sum_{c}\exp(z_c + \tau\log\pi_c)},
+\label{eq:logitadj}
+\end{equation}
+where $\boldsymbol{\pi}=(0.75, 0.25)$ stands for the (human, bot) probabilities, and $\tau=1$. Adjustment is done only during training and does not affect the logit values during the testing phase.
+
+\textit{Training.} ADAM-W optimizer with $\eta = 10^{-3}$, $\lambda_w = 5 \times 10^{-3}$, gradient clip by threshold $1.0$, decrease of $\eta$ twice if there is a stagnation on validation F1-score for 15 epochs, number of training epochs is 40 on stagnation (at least 30 but not more than 300 epochs). The choice of checkpoint and threshold is performed based on validation macro-F1 score. This configuration is picked out of nine configurations (Section~\ref{sec:ablations}) and trained for five random seeds (each took around 5.5 minutes on one NVIDIA T4), the graph score is obtained by averaging the probabilities.
+
+\subsection{Tweet Module}
+\label{sec:tweet}
+
+Tweet module performs the analysis of accounts having at least three tweets in the current data set twice. The first phase of the analysis comprises the processing of all tweets and computing the runtime statistics of 120 behavioral features including the statistics of 20 features for per-tweet features (retweet, reply, quote, entities, engagement, and length), 8 features for time (posting hour entropy, gap regularity, burstiness, etc.), 7 features for diversity and volume, fraction of tweets that were published by each of 40 most used applications for tweeting and ``others'', as well as the statistics of 12 stylometric features. In the second pass up to 24 tweets per account are selected using seed-based reservoir sampling that gives preference to the original tweets rather than retweets, URL and mentions masking, and encoding of each tweet using the same frozen encoder (1,948,468 tweet vectors).
+
+\textit{Gated-attention network.} As was shown in multiple instance learning based on attention~\cite{ilse2018attention}, an account can be considered a bag of tweet vectors that are labeled with a class. After mapping each tweet vector to $\mathbf{h}_k\in\mathbb{R}^{128}$, we compute its score using
+\begin{equation}
+a_k = \mathbf{w}^{\top}\big(\tanh(\mathbf{V}\mathbf{h}_k)\odot\sigma(\mathbf{U}\mathbf{h}_k)\big),\quad
+\alpha_k = \frac{\exp a_k}{\sum_{m}\exp a_m}.
+\label{eq:gated}
+\end{equation}
+The aggregation of the attention weighted sum, mean, and element-wise maximum of the tweet vectors, as well as 64-dimensional representation of the behavior features is classified using the head ($448\!\to\!64\!\to\!2$), and results in the class of the account (118,467 parameters). During the training process, 20\% of tweets from each account are randomly masked, and the loss function is optimized with the help of logits calculated according to~\eqref{eq:logitadj}.
+
+\textit{Gradient-boosted trees.} LightGBM~\cite{ke2017lightgbm} is trained on 221 features: behavioral features, 64 and 32 PCA of the mean and the standard deviation of the tweet vectors, four features measuring the tightness of clustering of tweets and the log of the number of tweets (learning rate 0.03, 31 leaves, 100 rounds early stopping).
+
+\textit{Training protocol.} Of all the eligible training users, 3.4\% are bots, whereas of all the eligible validation users, 23.6\% are bots.  Hence, we use all the eligible training users (bots and three humans for each bot, which totals 27,864 users), as well as all the eligible validation users (39,722) and split the data set into five folds using stratified sampling, obtaining the out-of-fold prediction for each user
+\subsection{Dialogue-Consistency Module}
+\label{sec:nli}
+
+Following the utterance-level DECODE definition of contradiction~\cite{nie2021decode}, the hypothesis is defined as the last turn in the dialogue, whereas the premises are defined as all the previous turns made by the same speaker. Thus, the premise-hypothesis pair is a contradiction in case if the dialogue is a contradiction and the current turn is a contradicting turn. However, we only consider pairs made by the same speaker since it is quite common for the speakers in the dialogue to either agree or disagree with each other, while our signal relates to self-contradiction of a single speaker.
+
+The classifier used is based on the model \texttt{cross-encoder/nli-roberta-base}. It is a fine-tuned RoBERTa-base model~\cite{liu2019roberta} trained on the inference portion of SNLI~\cite{bowman2015snli} and MultiNLI~\cite{williams2018mnli} dataset. The cross-encoder encodes the premise and the hypothesis together in one sequence using self-attention mechanism to make the connection between "two dogs" from one turn and "never had pets" from another turn. The model is retrained to work with the binary classification problem, the sequences are truncated to 192 tokens, and the model is fine-tuned for 4 epochs (optimizer AdamW, learning rate $2\times10^{-5}$, batch size 32, class-weighted cross-entropy loss).
+
+\subsection{Fusion and Final Decision}
+\label{sec:fusion}
+
+Both modules' scores were hidden in the training of the fusion model in the validation partition. The following five approaches were investigated: (A) the calibrated RGCN score using isotonic regression; (B) the calibrated tweet score if available, and RGCN score otherwise; (C) the weighted average of the scores of two modules using as weights validation AUC of each module subtracted by 0.5; (D) logistic regression on logits of both modules including has-tweets flag and the interaction of it with RGCN logit; (E) context-aware LightGBM stacker. Approach (E) uses ten features: RGCN logit, logits from the tweet ensemble and from its two learners; has-tweets and five features representing how trustworthy the expected graph signal is (isolated in the follow graph, follow in-degree and out-degree, follower in-degree, and having description). All four logits are forced to have increasing monotonicity relative to the fused score, meaning that a greater bot score of the module will not decrease the fused score (training was done using 400 trees, learning rate 0.03, 15 leaves, 200 samples per leaf).
+
+The algorithm and cutoff threshold were chosen using five-fold cross-validation technique on the validation set, where ROC-AUC on accounts that had tweets was the criteria. The method E had produced the best result. The final account score is calculated based on
+\begin{equation}
+\hat{y} = \mathbf{1}\big[s_f \geq 0.35 \;\lor\; (\text{conversation exists} \land s_{\mathrm{nli}} \geq 0.94)\big],
+\label{eq:rule}
+\end{equation}
+where $s_f$ is the fusion score; the dialogue score stays outside the stacker, since it is based on a different dataset.
+
+\section{Streaming System}
+\label{sec:system}
+
+A producer pushes the official TwiBot-22 test accounts and DECODE test dialogues to Apache Kafka. No labels are ever pushed to Kafka. The accounts and score messages are keyed by account id, thus all account messages are ordered, and dialogues by dialogue id. A graph worker provides the RGCN score from the stored graph: it is transductive, meaning that one forward pass gives the score for every node. A text worker runs the 15 attention networks live; however, the LightGBM component is run from the stored held-out predictions since it has no principal-component projection export. A dialogue worker runs the cross-encoder, and a decision worker concatenates the scores, runs the stacker and applies~\eqref{eq:rule}, waits up to 15~s for the score of a tweet to be computed, and then add a more fully populated row if the score is found. The results get pushed to PostgreSQL with append-only detections. TwiBot-22 does not have any dialogue, so DECODE dialogues are attached to replayed accounts just for illustration purposes only, and this Stage-2 tag means nothing for that account.
+
+During the process of replaying, there are five gates for the validation process that will ensure the replication of training in deployment: the replayed package contains the test split (29.44\% bots); the live attention models diverge from the training output by less than $7\times10^{-5}$ from all 22,450 test accounts having tweets; the reconstructed fusion achieves ROC-AUC 0.7778 and macro-F1 0.7039 from all 100,000 test accounts; and the deployed dialogue model has macro-F1 0.880 from all 14,441 DECODE test pairs.
+
+\section{Experiments}
+
+We compare our system against state-of-the-art detectors, evaluate the effect of fusion, and perform ablation of the key architectural decisions while measuring streaming latency. The models were trained on Google Colab with one NVIDIA T4 GPU and deployed on a desktop without GPU but with a remote database. Precision, recall and F1 are defined for the bot category unless stated otherwise, and for TwiBot-22 we use the 100,000 account test set.
+
+\subsection{Comparison with Published Results}
+
+\begin{table}[!t]
+\caption{Bot-Class F1 and Accuracy (\%) on the TwiBot-22 Official Test Split}
+\label{tab:baselines}
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Method} & \textbf{Bot F1} & \textbf{Acc.} \\
+\hline
+\multicolumn{3}{|l|}{\textit{TwiBot-22 benchmark~\cite{feng2022twibot22}, non-graph}} \\
+RoBERTa (text) & 20.5 $\pm$ 1.7 & 72.1 \\
+Kantepe et al.~\cite{kantepe2017preprocessing} & 58.7 $\pm$ 1.6 & 76.4 \\
+\hline
+\multicolumn{3}{|l|}{\textit{TwiBot-22 benchmark~\cite{feng2022twibot22}, graph-based}} \\
+GCN~\cite{kipf2017gcn} & 54.9 $\pm$ 0.0 & 78.4 \\
+GAT~\cite{velickovic2018gat} & 55.8 $\pm$ 0.0 & 79.5 \\
+SimpleHGN~\cite{lv2021simplehgn} & 45.4 $\pm$ 0.4 & 76.7 \\
+RGT~\cite{feng2022rgt} & 42.9 $\pm$ 0.5 & 76.5 \\
+BotRGCN~\cite{feng2021botrgcn} & 57.5 $\pm$ 1.4 & 79.7 \\
+\hline
+\multicolumn{3}{|l|}{\textit{Later work, as reported by its authors}} \\
+BotMoE~\cite{liu2023botmoe} (multimodal) & 56.6 $\pm$ 0.4 & 79.3 \\
+BotSCL~\cite{wu2024botscl} (graph-based) & 61.5 $\pm$ 1.5 & 82.4 \\
+\hline
+\multicolumn{3}{|l|}{\textit{Ours}} \\
+Graph module, five seeds & 57.7 $\pm$ 0.3 & 74.8 \\
+Graph module, seed-averaged & 57.7 & 75.2 \\
+Fused (Stage 1) & 58.5 & 75.1 \\
+\hline
+\multicolumn{3}{p{0.9\columnwidth}}{\scriptsize Bot F1: mean $\pm$ standard deviation as reported by each source (five runs in the benchmark); accuracy: mean. Of the benchmark's 16 graph-based methods, 12 have TwiBot-22 results and none exceeds BotRGCN's F1. Our seed-averaged and fused scores come from one final model each.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:baselines} presents bot-class F1, the measure used by the benchmark to evaluate the minority class detection. The value 58.5\% obtained by our fused approach outperforms all graph-based baselines reported in the benchmark, e.g., BotRGCN at 57.5\%, as well as BotMoE with 56.6\%; it trails the benchmark-best feature-and-text based solution of Kantepe et al. with a $58.7\pm1.6$ bot-class F1 by 0.2 points, which is within their standard deviation. There exist other papers reporting graph-based approaches with scores better than those from the benchmark on the same split; for instance, 61.5\% for BotSCL~\cite{wu2024botscl}; hence, we do not claim state-of-the-art accuracy; the novelty here is the fusion itself and its application.  The graph model alone achieves 57.7\%, and five independently trained seeds achieve $57.7\pm0.3$ bot F1 and $0.769\pm0.001$ ROC-AUC; averaging the probabilities of these seeds results in an improved ROC-AUC of 0.772. Our accuracy of 75.1\% is below than other baseline graphs (76.5-79.7\%), we optimized for macro-F1 score.
+
+\subsection{Fusion Analysis}
+
+\begin{table}[!t]
+\caption{Fusion Methods: Out-of-Fold Validation AUC and Test Results}
+\label{tab:fusion}
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Method} & \textbf{Val. AUC} & \textbf{AUC} & \textbf{Macro-F1} & \textbf{MCC} \\
+\hline
+A: RGCN only & 0.7401 & 0.7720 & 0.7007 & 0.4015 \\
+B: switch & 0.7268 & 0.7591 & 0.6911 & 0.3825 \\
+C: weighted average & 0.7398 & 0.7710 & 0.6976 & 0.3958 \\
+D: logistic stacker & 0.7410 & 0.7723 & 0.6997 & 0.3995 \\
+E: LightGBM stacker & \textbf{0.7472} & \textbf{0.7778} & \textbf{0.7039} & \textbf{0.4080} \\
+\hline
+\multicolumn{5}{p{0.92\columnwidth}}{\scriptsize Val.\ AUC: five-fold out-of-fold ROC-AUC on all validation accounts. Other columns: test split.}
+\end{tabular}
+\end{table}
+
+Validation chose method E prior to opening the test set, and method E wins on every metric with respect to the test set (Table~\ref{tab:fusion}). Shifting to the tweet score when available (method B) performs worst among all of them, since the tweet module performs worse than the graph module where applicable. A constant weighted average (method C) is inferior to the graph module by itself, since a global constant weight cannot accommodate the fact that the tweet score helps certain users more than others as learned from the context features.
+
+On bootstrap re-sampling the 22,450 test users with tweets 1,000 times, the ROC-AUC improvement of method E compared to the graph module averages $+0.0071$ with a 95\% interval of $[+0.0036, +0.0105]$, and there was never a gain of zero or negative. Removing the tweet inputs from refitted method E (three tweet logits and the has-tweets binary variable) provides an estimate of the improvement due to the tweet module alone, $+0.0050$ $[+0.0027, +0.0073]$, while the remaining gain results from the context features.
+
+\subsection{Module Analyses and Ablations}
+\label{sec:ablations}
+
+\textit{Downsampling the graph.}The initial solution for imbalance was that we kept all the bots, sampled the same amount of humans and trained using the generated graph with five edges that had 279,886 accounts. This is because the algorithm was able to learn when to label an account as a bot, giving it a bot F1 of 0.863 which was just 0.005 above always saying it was a bot, human recall of 0.23, MCC of 0.273 and a tuning threshold of 0.05. The final module  keeps the full graph and re-balances only what the loss sees.
+
+\begin{table}[!t]
+\caption{Graph-Module Ablations (Mean over Two Seeds)}
+\label{tab:rgcnablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{Val. macro-F1} & \textbf{Val. AUC} & \textbf{Test AUC} \\
+\hline
+Default (3:1, logit-adj., 3 rel.) & \textbf{0.6711} & \textbf{0.7376} & \textbf{0.7692} \\
+Ratio 2:1 & 0.6696 & 0.7370 & 0.7681 \\
+Ratio 4:1 & 0.6704 & 0.7372 & 0.7691 \\
+Natural ratio (about 12:1) & 0.6703 & 0.7364 & 0.7682 \\
+Square-root class weights & 0.6703 & 0.7371 & 0.7686 \\
+Focal loss ($\gamma=2$) & 0.6684 & 0.7356 & 0.7670 \\
+Class-balanced loss & 0.6685 & 0.7360 & 0.7677 \\
+Follow edges only (no co-list) & 0.6692 & 0.7366 & 0.7681 \\
+No graph (MLP, same inputs) & 0.6583 & 0.7205 & 0.7550 \\
+\hline
+\end{tabular}
+\end{table}
+
+\textit{Graph-module ablations.} Table~\ref{tab:rgcnablation} lists the nine variants. Message passing matters most: removing relational layers and using simple layers reduces validation macro-F1 from 0.671 to 0.658 and test ROC-AUC from 0.769 to 0.755; its variation between seeds (0.006) is much larger than the variation of all other variants ($\le$0.0005). All other changes affect validation macro-F1 at most by 0.003, on the other hand removing capped co-list relation reduces it by 0.002. The default configuration has been used since it was the best one for validation, but these differences are very small and cannot be reliably estimated with only two seeds.
+
+\textit{Tweet module.} On 22,450 test accounts with tweets, the ensemble achieves ROC-AUC 0.668, accuracy 69.6\%, precision 0.354 and recall 0.480 for bots, macro-F1 0.602 and MCC 0.214 (OOF ROC-AUC 0.715). Behavior features are more important than the rest: LightGBM on behavior only achieves 0.664 and 0.668 with embedding summaries, and the attention network goes up from 0.588 when fed tweets only to 0.665 when it also gets behavior data. Training LightGBM on the official training accounts only instead of pooled folds leads to 0.657.
+
+\subsection{Dialogue-Consistency Results}
+
+For the 14,441 DECODE test pairs, the cross-encoder achieves 93.4\% accuracy and macro-F1 0.879 (contradiction F1 0.797, consistent-pair F1 0.961), while with 0.94 threshold macro-F1 score is 0.880. When using 0.5 threshold and scoring a dialogue based on maximum among its pairs (like Nie et al.~\cite{nie2021decode}), the model scores 91.1\% (90.4\% with 0.94 threshold) of 4,216 dialogues correctly, which is less than 93.19\% of utterance-based RoBERTa model. For the 764 Human-Bot dialogues, which were never used for training or tuning, we score each conversation as a whole instead of same-speaker pairs. There model is conservative, and at 0.5 threshold it obtains 66.2\% accuracy, contradiction precision 0.80, recall 0.43, macro-F1 0.643 and ROC-AUC 0.79 (precision 0.81, recall 0.33 at 0.94 threshold), which is lower than 84.69\% of Nie et al.'s model with same-speaker pairing and 70.03\% of their whole-dialogue model.
+
+\subsection{Latency and End-to-End Behavior}
+
+During the replay of 600 accounts on a CPU-only desktop, the 15 attention networks ran at 7~ms per account (0.45~ms per account in 64-account groups), the stacker took 2~ms, and the dialogue module took 76~ms for a typical three-pair dialogue (257~ms for eight pairs).The median latency of getting answer was 5.4--9.1~s, due mainly to round-trip times of approximately 400~ms to the remote database. From the replay of 2,000 accounts and 200 dialogues, all messages were processed successfully without duplicate records, errors or re-starts of workers, and the largest deviation between the fused score online and offline was $5\times10^{-7}$.
+
+\section{Discussion, Limitations and Ethics}
+
+This graph module is transductive, and the scoring is only for those accounts that appear in the graph, while new accounts will require an inductive graph-based model like GraphSAGE~\cite{hamilton2017graphsage}. One of nine tweet files was used, and half of the deployed tweet scores are obtained through previously stored predictions. Dialogue module is tested solely on DECODE data, and the combination of TwiBot-22 accounts for the demonstration is artificial, hence we do not have any claim about the combined accuracy of Stage 2 on real accounts. There is noise in TwiBot-22 labels due to weak supervision, TwiBots precede the use of LLMs, and there is no adversarial robustness check~\cite{feng2024botsay}.
+
+We used only published research datasets under their authors' terms, and no new data was collected. We neither interact with any account nor show any account identifiers. A wrongly judged statement could have adverse effects on an individual’s life, and in Stage~1 about 18\% of humans participating in tests are flagged. Thresholds are selected through the macro-F1 score, the trigger of the dialogue is set at a high precision score, and all the modules’ scores and the rule fired are recorded.
+
+\section{Conclusion}
+
+We developed a bot detector using a combination of account connections, account behavior, and contradictions within the account and served as a stream whose real-time output is consistent with its offline performance. This detector achieves a ROC-AUC of 0.778 and a bot-class F1 of 0.585 on the official TwiBot-22 test split which outperforms every graph-based baseline in the TwiBot-22 benchmark. Future work includes an inductive graph model, the full set of tweet files, and adversarial evasion by LLMs.
+
+\section*{Acknowledgment}
+
+We would like to sincerely thank Shangbin Feng and the TwiBot-22 team for providing the access for TwiBot-22 Dataset, the DECODE authors for releasing their data, and the Department of Computer Science and Engineering, PES University, for supporting this work.
+
+In line with IEEE policy on AI-generated content, we disclose that Claude, a large language model by Anthropic~\cite{anthropic2026claude}, was used to assist with the literature survey, with drafting and editing parts of the text, and with preparing Fig.~\ref{fig:arch}. The authors designed, ran and checked all experiments, every reported number comes from their own runs, and they take full responsibility for the content.
+
+
+\begin{thebibliography}{00}
+\bibitem{ferrara2016rise} E. Ferrara, O. Varol, C. Davis, F. Menczer, and A. Flammini, ``The rise of social bots,'' \textit{Commun. ACM}, vol. 59, no. 7, pp. 96--104, 2016.
+\bibitem{cresci2017paradigm} S. Cresci, R. Di Pietro, M. Petrocchi, A. Spognardi, and M. Tesconi, ``The paradigm-shift of social spambots: Evidence, theories, and tools for the arms race,'' in \textit{Proc. 26th Int. Conf. World Wide Web Companion}, 2017, pp. 963--972.
+\bibitem{yang2024anatomy} K.-C. Yang and F. Menczer, ``Anatomy of an AI-powered malicious social botnet,'' \textit{J. Quant. Descr.: Digit. Media}, vol. 4, 2024, doi: 10.51685/jqd.2024.icwsm.7.
+\bibitem{feng2024botsay} S. Feng, H. Wan, N. Wang, Z. Tan, M. Luo, and Y. Tsvetkov, ``What does the bot say? Opportunities and risks of large language models in social media bot detection,'' in \textit{Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL)}, 2024, pp. 3580--3601.
+\bibitem{feng2021botrgcn} S. Feng, H. Wan, N. Wang, and M. Luo, ``BotRGCN: Twitter bot detection with relational graph convolutional networks,'' in \textit{Proc. IEEE/ACM Int. Conf. Adv. Social Netw. Anal. Mining (ASONAM)}, 2021, pp. 236--239.
+\bibitem{feng2022rgt} S. Feng, Z. Tan, R. Li, and M. Luo, ``Heterogeneity-aware Twitter bot detection with relational graph transformers,'' in \textit{Proc. AAAI Conf. Artif. Intell.}, vol. 36, no. 4, 2022, pp. 3977--3985.
+\bibitem{feng2022twibot22} S. Feng, Z. Tan, H. Wan, N. Wang, Z. Chen, B. Zhang, Q. Zheng, W. Zhang, Z. Lei, S. Yang \textit{et al.}, ``TwiBot-22: Towards graph-based Twitter bot detection,'' in \textit{Proc. 36th Conf. Neural Inf. Process. Syst. (NeurIPS) Datasets and Benchmarks Track}, 2022.
+\bibitem{liu2023botmoe} Y. Liu, Z. Tan, H. Wang, S. Feng, Q. Zheng, and M. Luo, ``BotMoE: Twitter bot detection with community-aware mixtures of modal-specific experts,'' in \textit{Proc. 46th Int. ACM SIGIR Conf. Res. Develop. Inf. Retrieval}, 2023, pp. 485--495.
+\bibitem{lei2023bic} Z. Lei, H. Wan, W. Zhang, S. Feng, Z. Chen, J. Li, Q. Zheng, and M. Luo, ``BIC: Twitter bot detection with text-graph interaction and semantic consistency,'' in \textit{Proc. 61st Annu. Meeting Assoc. Comput. Linguistics (ACL)}, 2023, pp. 10326--10340.
+\bibitem{nie2021decode} Y. Nie, M. Williamson, M. Bansal, D. Kiela, and J. Weston, ``I like fish, especially dolphins: Addressing contradictions in dialogue modeling,'' in \textit{Proc. ACL-IJCNLP}, 2021, pp. 1699--1713.
+\bibitem{kantepe2017preprocessing} M. Kantepe and M. C. Ganiz, ``Preprocessing framework for Twitter bot detection,'' in \textit{Proc. Int. Conf. Comput. Sci. Eng. (UBMK)}, 2017, pp. 630--634.
+\bibitem{schlichtkrull2018rgcn} M. Schlichtkrull, T. N. Kipf, P. Bloem, R. van den Berg, I. Titov, and M. Welling, ``Modeling relational data with graph convolutional networks,'' in \textit{Proc. Eur. Semantic Web Conf. (ESWC)}, 2018, pp. 593--607.
+\bibitem{kipf2017gcn} T. N. Kipf and M. Welling, ``Semi-supervised classification with graph convolutional networks,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2017.
+\bibitem{velickovic2018gat} P. Veli\v{c}kovi\'{c}, G. Cucurull, A. Casanova, A. Romero, P. Li\`{o}, and Y. Bengio, ``Graph attention networks,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2018.
+\bibitem{lv2021simplehgn} Q. Lv, M. Ding, Q. Liu, Y. Chen, W. Feng, S. He, C. Zhou, J. Jiang, Y. Dong, and J. Tang, ``Are we really making much progress? Revisiting, benchmarking, and refining heterogeneous graph neural networks,'' in \textit{Proc. 27th ACM SIGKDD Conf. Knowl. Discovery Data Mining}, 2021, pp. 1150--1160.
+\bibitem{wu2024botscl} Q. Wu, Y. Yang, B. He, H. Liu, R. Yang, and Y. Liao, ``BotSCL: Heterophily-aware social bot detection with supervised contrastive learning,'' in \textit{Proc. 27th Int. Conf. Pattern Recognit. (ICPR)}, Kolkata, India, 2024, pp. 53--68.
+\bibitem{reimers2020multilingual} N. Reimers and I. Gurevych, ``Making monolingual sentence embeddings multilingual using knowledge distillation,'' in \textit{Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)}, 2020, pp. 4512--4525.
+\bibitem{menon2021logit} A. K. Menon, S. Jayasumana, A. S. Rawat, H. Jain, A. Veit, and S. Kumar, ``Long-tail learning via logit adjustment,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021.
+\bibitem{ilse2018attention} M. Ilse, J. M. Tomczak, and M. Welling, ``Attention-based deep multiple instance learning,'' in \textit{Proc. 35th Int. Conf. Mach. Learn. (ICML)}, 2018, pp. 2127--2136.
+\bibitem{ke2017lightgbm} G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \textit{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 30, 2017, pp. 3146--3154.
+\bibitem{liu2019roberta} Y. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis, L. Zettlemoyer, and V. Stoyanov, ``RoBERTa: A robustly optimized BERT pretraining approach,'' 2019, \textit{arXiv:1907.11692}.
+\bibitem{bowman2015snli} S. R. Bowman, G. Angeli, C. Potts, and C. D. Manning, ``A large annotated corpus for learning natural language inference,'' in \textit{Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)}, 2015, pp. 632--642.
+\bibitem{williams2018mnli} A. Williams, N. Nangia, and S. R. Bowman, ``A broad-coverage challenge corpus for sentence understanding through inference,'' in \textit{Proc. Conf. North Amer. Chapter Assoc. Comput. Linguistics (NAACL-HLT)}, 2018, pp. 1112--1122.
+\bibitem{hamilton2017graphsage} W. L. Hamilton, R. Ying, and J. Leskovec, ``Inductive representation learning on large graphs,'' in \textit{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 30, 2017, pp. 1024--1034.
+\bibitem{anthropic2026claude} Anthropic, ``Claude,'' large language model, 2026. [Online]. Available: \texttt{https://www.anthropic.com/claude}
+\end{thebibliography}
+
+\end{document}

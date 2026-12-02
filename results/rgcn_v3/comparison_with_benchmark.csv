@@ -1,0 +1,9 @@
+model,accuracy,bot_f1,macro_f1,auc,mcc,human_recall,bot_recall
+HGT (TwiBot-22 paper),0.749,0.396,,,,,
+RGT (TwiBot-22 paper),0.765,0.429,,,,,
+SimpleHGN (TwiBot-22 paper),0.767,0.454,,,,,
+GCN (TwiBot-22 paper),0.784,0.549,,,,,
+GAT (TwiBot-22 paper),0.795,0.558,,,,,
+BotRGCN (TwiBot-22 paper),0.797,0.575,,,,,
+Our RGCN — original,0.835,0.4695,0.6859,0.821,0.3758,,
+Our RGCN v3 (mean of 5 seeds),0.747854,0.5765904562258672,0.6985124979705128,0.7687819452080191,0.3973207255568448,0.8165683995691365,0.583195218041027

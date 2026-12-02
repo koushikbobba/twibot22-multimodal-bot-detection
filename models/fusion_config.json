@@ -1,0 +1,67 @@
+{
+  "stage1_method": "E  context-aware LightGBM stacker",
+  "FUSION_THRESHOLD": 0.35,
+  "NLI_THRESHOLD": 0.94,
+  "final_rule": "bot if fused_score >= FUSION_THRESHOLD or (conversation available and nli_score >= NLI_THRESHOLD)",
+  "inputs": {
+    "rgcn": "/content/drive/MyDrive/bot_detection_preprocessed/GNN/rgcn_v3_results/rgcn_predictions.npz",
+    "rgcn_seeds_averaged": 5,
+    "tweet": "/content/drive/MyDrive/bot_detection_preprocessed/AI_Text_Detection(v13)/bot_detection_results_twibot22_v13/v13_predictions.npz"
+  },
+  "fit_on": "official valid split (both modules held-out), 5-fold CV for method choice",
+  "coverage": {
+    "test_with_tweets": 22450,
+    "test_total": 100000
+  },
+  "bootstrap_with_tweets": {
+    "auc_fusion": 0.7492853760937868,
+    "auc_rgcn_only": 0.7422013901741802,
+    "delta": 0.007079100225461546,
+    "ci95": [
+      0.0035624160229977193,
+      0.010489125865531159
+    ],
+    "p_delta_le_0": 0.0
+  },
+  "test_chosen": {
+    "all": {
+      "n": 100000.0,
+      "auc": 0.7778417600638857,
+      "macro_f1": 0.703896924734381,
+      "accuracy": 0.75129,
+      "balanced_accuracy": 0.7061697965627551,
+      "bot_precision": 0.5748469671675014,
+      "bot_recall": 0.5964203233256351,
+      "bot_f1": 0.5854349674128648,
+      "human_precision": 0.8289009517501548,
+      "human_recall": 0.8159192697998753,
+      "mcc": 0.4080211423587973
+    },
+    "with tweets": {
+      "n": 22450.0,
+      "auc": 0.7492853760937868,
+      "macro_f1": 0.6664603875128949,
+      "accuracy": 0.7838752783964366,
+      "balanced_accuracy": 0.658927554955639,
+      "bot_precision": 0.5042432814710043,
+      "bot_recall": 0.43760229132569556,
+      "bot_f1": 0.468565169769989,
+      "human_precision": 0.8490224077328646,
+      "human_recall": 0.8802528185855825,
+      "mcc": 0.3350929788428566
+    },
+    "graph-only": {
+      "n": 77550.0,
+      "auc": 0.7802829495374861,
+      "macro_f1": 0.7071802901666462,
+      "accuracy": 0.7418568665377177,
+      "balanced_accuracy": 0.7113166351748641,
+      "bot_precision": 0.5862318014216749,
+      "bot_recall": 0.628033881739697,
+      "bot_f1": 0.6064133063326976,
+      "human_precision": 0.8217512635872216,
+      "human_recall": 0.7945993886100313,
+      "mcc": 0.4152435634805382
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model": "BotRGCN-style RGCN v3",
+  "final_cfg": {
+    "model": "rgcn",
+    "edges": "graph_edges.npz",
+    "ratio": 3,
+    "loss": "logit_adjusted",
+    "tau": 1.0,
+    "focal_gamma": 2.0,
+    "cb_beta": 0.9999,
+    "enc_dim": 64,
+    "hidden": 128,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.005,
+    "max_epochs": 300,
+    "min_epochs": 30,
+    "patience": 40,
+    "use_tweet_emb": "auto"
+  },
+  "best_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "decision_threshold": 0.83,
+  "best_epoch": 246,
+  "relation_map": {
+    "following": 0,
+    "followers": 1,
+    "co_list": 2
+  },
+  "num_relations": 3,
+  "use_tweet_emb": false,
+  "input_dims": [
+    40,
+    384
+  ],
+  "prep_dir": "/content/drive/MyDrive/bot_detection_preprocessed/GNN/prep_v3_fullgraph"
+}
